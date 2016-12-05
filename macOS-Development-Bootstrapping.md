@@ -55,10 +55,19 @@ Clone the repository: `git clone https://github.com/PuzzledPint/puzzledpint.com.
 - `./bin/setup`
 - `./bin/rspec`
 
+# Load Sample Data
+
+You might have been given access to a snapshot of production code. If so, you can load that into your database, substituting your specific database dump filename:
+
+`pg_restore --verbose --no-acl --no-owner -h localhost -d puzzled_pint_development pp_prod_dump_20161204`
+
 # Launch the Webapp
 
 - `./bin/rails.s` and leave that running
 - Open a browser to <http://localhost:3000> and look for the pintglass logo
+- Open a browser to <http://localhost:3000/game_control> and log in
+
+TODO: If you do not have a database dump, is there a default username/password?
 
 # Finished Developing
 
