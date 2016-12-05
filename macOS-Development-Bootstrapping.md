@@ -1,6 +1,6 @@
 # Overview
 
-This document will take you from a fresh install of macOS to a fully functional development website. It is based on macOS Sierra 10.12.1 and commit hash 6dad816b13ce0fcbc245b99a1eb4ad6c72318288 (which brought Ruby up to 2.3.1). In the future, your mileage may vary.
+This document will take you from a fresh install of macOS to a fully functional development website. It is based on macOS Sierra 10.12.1 and commit hash 6dad816b13ce0fcbc245b99a1eb4ad6c72318288 (which brought Ruby up to 2.3.1). In the future, your mileage may vary. Other folks, in following similar instructions on their non-fresh-install of macOS experienced issues along the way, documented at the bottom of this page.
 
 # Base OS
 
@@ -73,3 +73,25 @@ TODO: If you do not have a database dump, is there a default username/password?
 
 - Ctrl-C in the rails terminal
 - `pg_ctl -D /usr/local/var/postgres -l /usr/local/var/postgres/server.log start` in the SQL terminal.
+
+# Issues
+
+## initdb
+
+I ran into two different issues — one that said that /usr/local/var/postgres did not hold a database, and one where (after creating one), creating tables failed due to a mismatch between UTF-8 and ASCII encoding. I fixed this with:
+
+```
+initdb -E UTF-8 /usr/local/var/postgres/
+```
+
+## Missing Role
+
+I had another problem with a missing role (i.e. login) in the database. I run a unique environment where my day-to-day user does not have macOS adminstrator privileges. I have a separate admin account. When installing postgresql via brew, I used that admin account to do so. This created a role in the database for that account's username, but not my development account's username. I had to create a user role using a set of commands similar to the following (I didn't record specifics, unfortunately).
+
+```
+psql postgres
+add role with superuser login
+Ctrl-D
+```
+
+
